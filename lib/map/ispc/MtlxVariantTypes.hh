@@ -111,6 +111,16 @@
 #define UNIQUE_ID_integer_vector4 54
 #define UNIQUE_ID_integer_boolean 55
 #define UNIQUE_ID_vector3M4       56
+// Names compared with STRING_CMP need an id each: in #if an undefined macro is 0, so two undefined
+// names compare equal and the variant compiles as the wrong branch.
+#define UNIQUE_ID_color3_color3   400
+#define UNIQUE_ID_color4_color4   401
+#define UNIQUE_ID_vector2_vector2 402
+#define UNIQUE_ID_vector3_vector3 403
+#define UNIQUE_ID_vector4_vector4 404
+#define UNIQUE_ID_boolean         405
+#define UNIQUE_ID_string          406
+#define UNIQUE_ID_Col4f           407
 #define UNIQUE_ID_vector2M3       57
 #define UNIQUE_ID_floatB          58
 #define UNIQUE_ID_color3B         59

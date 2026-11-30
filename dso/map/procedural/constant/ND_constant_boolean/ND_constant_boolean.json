@@ -12,7 +12,7 @@
 			"default" : "0",
 			"flags" : "FLAGS_BINDABLE",
 			"name" : "value",
-			"type" : "Bool"
+			"type" : "Int"
 		}
 	},
 	"name" : "ND_constant_boolean",

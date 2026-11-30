@@ -59,7 +59,8 @@ endif()
 # ================================================
 find_package(Python REQUIRED COMPONENTS Interpreter Development)
 find_package(TBB REQUIRED)
-find_package(Boost REQUIRED COMPONENTS "${BOOST_PYTHON_COMPONENT_NAME}")
+# Boost.Python is not linked by any target here: optional, so builds without it (Windows core set) work
+find_package(Boost REQUIRED OPTIONAL_COMPONENTS "${BOOST_PYTHON_COMPONENT_NAME}")
 find_package(OpenImageIO REQUIRED)
 find_package(MaterialX REQUIRED)
 if(NOT pxr_FOUND)
@@ -106,7 +107,7 @@ endif()
 
 # Create include/${PACKAGE_NAME} link in the build directory for generated headers.
 file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/include)
-file(CREATE_LINK ../lib ${PROJECT_BINARY_DIR}/include/${PACKAGE_NAME} SYMBOLIC)
+omr_create_dir_link(../lib ${PROJECT_BINARY_DIR}/include/${PACKAGE_NAME})
 
 include(${PROJECT_NAME}CompileDefinitions)
 include(${PROJECT_NAME}CompileFeatures)
@@ -119,7 +120,12 @@ include(SConscriptStub)
 # ================================================
 add_subdirectory(lib)
 add_subdirectory(dso)
-add_subdirectory(mod)
+# The python module (generated create-functions) needs scene_rdl2's Python bindings and runs a shebang
+# script; OFF builds the shaders only (Windows core set).
+option(${PROJECT_NAME_UPPER}_BUILD_PYTHON "Build the python helper module" ON)
+if (${PROJECT_NAME_UPPER}_BUILD_PYTHON)
+    add_subdirectory(mod)
+endif()
 add_subdirectory(tests)
 if(GLD STREQUAL "$ENV{STUDIO}")
     set(SDKScript_template "##-*-python-*-\n\nImport('env')\n\nenv.GatherProxies()\n")

@@ -27,7 +27,7 @@ set_target_properties(
     ${objLib}
     PROPERTIES
         ISPC_HEADER_SUFFIX _ispc_stubs.h
-        ISPC_HEADER_DIRECTORY /${relBinDir}
+        ISPC_HEADER_DIRECTORY ${OMR_ISPC_HEADER_ROOT}/${relBinDir}
         ISPC_INSTRUCTION_SETS avx2-i32x8
         # ISPC_INSTRUCTION_SETS ${GLOBAL_ISPC_INSTRUCTION_SETS}
         LINKER_LANGUAGE CXX

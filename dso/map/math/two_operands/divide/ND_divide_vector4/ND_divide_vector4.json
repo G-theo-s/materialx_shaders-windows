@@ -31,13 +31,5 @@
                         "name" : "out",
                         "type" : "Vec4f"
                 }
-        },
-        "outputAttributes" :
-        {
-                "outAttr" :
-                {
-                        "name" : "out",
-                        "type" : "Rgba"
-                }
         }
 }
