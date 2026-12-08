@@ -120,8 +120,8 @@ include(SConscriptStub)
 # ================================================
 add_subdirectory(lib)
 add_subdirectory(dso)
-# The python module (generated create-functions) needs scene_rdl2's Python bindings and runs a shebang
-# script; OFF builds the shaders only (Windows core set).
+# The python module (generated create-functions) needs scene_rdl2's Python bindings; OFF builds the
+# shaders only.
 option(${PROJECT_NAME_UPPER}_BUILD_PYTHON "Build the python helper module" ON)
 if (${PROJECT_NAME_UPPER}_BUILD_PYTHON)
     add_subdirectory(mod)
